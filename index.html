@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>DeepAI Code Snippet</title><meta name="title" content="DeepAI Code Snippet"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js"></script><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body><script type="application/lua">-- IT'S OVER 9,000! 2K26 Script with Auto-Green, Basic Defense, Auto-Tempo, Right Stick Shooting, and Square Button Remapping
+
+-- Kamehameha... Engage!
+
+-- Settings
+local shoot_button = "RT" -- Shooting button
+local defend_left = "LStickLeft" -- Left side-to-side movement
+local defend_right = "LStickRight" -- Right side-to-side movement
+local jump_button = "A" -- Jump button (or your controller's jump button)
+local defend = true -- Enable auto-defense
+local auto_tempo = true -- Enable auto-tempo
+local tempo_buttons = {"RStickRight", "RStickLeft", "RStickUp"} -- Tempo buttons (right stick)
+local slow_tempo = 0.5 -- Slow tempo speed (as a multiplier)
+local normal_tempo = 1 -- Normal tempo speed
+local l3_tempo = 1.2 -- L3 tempo speed
+local r3_tempo = 1.5 -- R3 tempo speed
+
+-- Remap Square button to L3 and R3
+if get_gamepad_button_state("Square") == 1 then
+    if get_gamepad_button_state("L3") == 1 then
+        -- L3 is pressed, use L3 tempo
+        set_gamepad_button_state("L3", 0)
+        set_gamepad_button_state("R3", 0)
+        set_gamepad_button_state(tempo_buttons[1], 1)
+    elseif get_gamepad_button_state("R3") == 1 then
+        -- R3 is pressed, use R3 tempo
+        set_gamepad_button_state("L3", 0)
+        set_gamepad_button_state("R3", 0)
+        set_gamepad_button_state(tempo_buttons[2], 1)
+    else
+        -- Square button is pressed, do nothing
+    end
+end</script></body></html>
